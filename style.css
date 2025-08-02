@@ -1,0 +1,98 @@
+body{
+    font-family:'Comic Sans MS', 'Bubblegum Sans', cursive;
+    text-align:center;
+    background-color: #7a6d6d;
+    margin: 0;
+    padding: 0;
+}
+
+#game{
+    display: grid;
+    grid-template-columns: repeat(3,100px);
+    gap: 10px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    background-color: bisque;
+    border: 2px solid #444;
+    font-size: 3rem;
+    font-weight: bold;
+    color: bisque;
+    background-color: #1e1e1e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+    border-radius: 15px;
+    user-select: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.cell.X {
+    color: #ff8c00;
+    text-shadow: 0 0 8px #00bfff;
+}
+
+.cell.O {
+    color:#00bfff;
+    text-shadow: 0 0 8px #00bfff;
+}
+
+#status {
+    margin-top: 20px;
+    font-size: 2rem;
+}
+
+.cell.winner {
+      animation: winner-glow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes winner-glow {
+  from {
+    box-shadow: 0 0 10px 5px rgba(255, 215, 0, 0.7);
+    transform: scale(1.05);
+  }
+  to {
+    box-shadow: 0 0 20px 10px rgb(90, 227, 156);
+    transform: scale(1.1);
+  }
+}
+
+
+button {
+    margin-top: 20px;
+    padding: 20px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cell.pop {
+  animation: pop 0.3s ease-in-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.2;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.cell.animate {
+    animation: pop 0.3s ease;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 5px #4caf50; }
+  to   { box-shadow: 0 0 20px #4caf50; }
+}
